@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./home.css">
+</head>
+</head>
+<body>
+   
+    
+    
+    <div class="container mx-auto px-4 py-10">
+
+
+        
+<!-- Overlay -->
+<div id="coupon-modal" class="z-50 fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center hidden px-4">
+    <div class="relative bg-white w-full max-w-2xl h-auto flex flex-col items-center justify-center shadow-xl text-center p-6">
+
+        <!-- Close Button -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-600 hover:text-gray-800 text-2xl">
+            ✖
+        </button>
+
+        <!-- Title & Store Logo (Same Row) -->
+        <div class="flex items-center justify-center w-full gap-4 text-left">
+            <!-- Store Logo -->
+            <img class="w-20 h-20 object-contain rounded-md shadow-md" 
+                 src="https://testsite.the-discountcodes.co.uk/imagpath/im_morevoucher/67979b8205cc7_gardena.png" 
+                 alt="Coupon">
+
+            <!-- Coupon Title -->
+            <h2 class="text-2xl font-bold text-gray-900">15% de réduction avec ce code promo Bergamotte</h2>
+        </div>
+
+        <!-- Coupon Code Box -->
+        <div class="bg-gray-100 py-3 px-6 text-gray-900 rounded-md text-lg font-semibold tracking-wide cursor-pointer flex items-center justify-between mt-4 w-full max-w-md" 
+             id="coupon-code-container" onclick="copyCoupon()">
+            <span id="coupon-code">SAVE50</span>
+            <span class="text-gray-500">📋 Copy</span>
+        </div>
+        <p class="mt-1 text-green-600 hidden text-sm" id="copy-success">✅ Copied!</p>
+        <p class="mt-2 text-gray-600 text-sm">Use this code at checkout</p>
+
+        <!-- Buttons Section -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 w-full max-w-md">
+            <a href="#" class="flex-1 bg-[#00afb4] text-white font-semibold py-3 rounded-md hover:bg-[#008f90] transition text-center">
+                Shop Now
+            </a>
+            <button class="flex-1 bg-gray-800 text-white font-semibold py-3 rounded-md hover:bg-gray-900 transition text-center" onclick="closeModal()">
+                Close
+            </button>
+        </div>
+
+        <!-- Subscription Box -->
+        <div class="mt-6 bg-[#00afb4] text-white p-4 rounded-md shadow-md w-full max-w-md">
+            <p class="text-sm sm:text-base font-semibold">📩 Get More Deals</p>
+            <input type="email" placeholder="Enter your email" 
+                   class="mt-2 w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-white text-gray-900 text-xs sm:text-sm">
+            <button class="mt-2 w-full bg-white text-[#00afb4] font-semibold py-2 rounded-md hover:bg-gray-200 transition text-sm sm:text-base">
+                Subscribe
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<script>
+    function openModal(type) {
+        document.getElementById("coupon-modal").classList.remove("hidden");
+
+        if (type === "coupon") {
+            document.getElementById("coupon-content").classList.remove("hidden");
+            document.getElementById("deal-content").classList.add("hidden");
+        } else {
+            document.getElementById("deal-content").classList.remove("hidden");
+            document.getElementById("coupon-content").classList.add("hidden");
+        }
+    }
+
+    function closeModal() {
+        document.getElementById("coupon-modal").classList.add("hidden");
+    }
+
+    // Close modal when clicking outside
+    document.getElementById("coupon-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+    });
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+   const couponContainer = document.getElementById("coupon-code-container");
+   const couponCode = document.getElementById("coupon-code");
+   const successMessage = document.getElementById("copy-success");
+
+   couponContainer.addEventListener("click", function() {
+       const textArea = document.createElement("textarea");
+       textArea.value = couponCode.innerText;
+       document.body.appendChild(textArea);
+       textArea.select();
+       document.execCommand("copy");
+       document.body.removeChild(textArea);
+
+       // Show success message
+       successMessage.classList.remove("hidden");
+
+       // Hide message after 2 seconds
+       setTimeout(() => {
+           successMessage.classList.add("hidden");
+       }, 2000);
+   });
+});
+</script>

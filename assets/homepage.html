@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+   
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-[#00afb4] shadow-md">
+        <div class="container mx-auto flex items-center justify-between p-4 relative">
+            <!-- Hamburger Icon (Small Screens) -->
+            <div class="md:hidden flex items-center absolute left-4 z-20" id="hamburger-icon">
+                <svg width="32px" height="32ppx" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355ZM18.75 16C18.75 16.4142 18.4142 16.75 18 16.75H6C5.58579 16.75 5.25 16.4142 5.25 16C5.25 15.5858 5.58579 15.25 6 15.25H18C18.4142 15.25 18.75 15.5858 18.75 16ZM18 12.75C18.4142 12.75 18.75 12.4142 18.75 12C18.75 11.5858 18.4142 11.25 18 11.25H6C5.58579 11.25 5.25 11.5858 5.25 12C5.25 12.4142 5.58579 12.75 6 12.75H18ZM18.75 8C18.75 8.41421 18.4142 8.75 18 8.75H6C5.58579 8.75 5.25 8.41421 5.25 8C5.25 7.58579 5.58579 7.25 6 7.25H18C18.4142 7.25 18.75 7.58579 18.75 8Z" fill="#ffffff"></path> </g></svg>
+
+            </div>
+        
+            <!-- Logo (Centered on Small Screens) -->
+            <div class="text-2xl font-bold text-gray-800 flex-1 text-center">
+                <a href="#"><img src="https://www.codesinside.com/storage/3022/667c3da5028a2_CODES-INSIDE-%283%29.png" class="h-16 mx-4"></a>
+            </div>
+        
+         
+            <!-- Navigation Menu (Desktop) -->
+           
+
+
+               <!-- Search Bar for Medium Screens and Above -->
+              <!-- Search Bar for Medium Screens and Above -->
+
+              <div class="hidden md:flex items-center flex-1 justify-center mx-4">
+                <!-- Search Box with Glassmorphism -->
+                <div class="relative w-80 md:w-96 lg:w-[400px]">
+                    <input type="text" placeholder="Search for articles..." id="searchInput"
+                        class="w-full px-6 py-3 pl-12 border border-gray-300 rounded-full shadow-md bg-white/50 backdrop-blur-md text-lg transition-all duration-300 ease-in-out 
+                        focus:bg-white focus:ring-2 focus:ring-[#00afb4] focus:shadow-lg hover:shadow-lg">
+                    <!-- Search Icon Inside Input -->
+                    <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-xl">🔍</span>
+                </div>
+            
+                <div id="searchResults" class="absolute top-full left-0 w-96 bg-white border rounded-md shadow-lg hidden"></div>
+            </div>
+            
+            <!-- Trendy Navigation Bar -->
+            <nav class="hidden md:flex items-center justify-center bg-white/10 backdrop-blur-md px-10 py-4 rounded-full shadow-lg border border-white/20">
+                <ul class="flex space-x-10 text-lg font-semibold tracking-wide">
+                    <li>
+                        <a href="#" class="relative text-white transition-all duration-300 hover:text-black group">
+                            Home
+                            <span class="absolute left-1/2 bottom-0 w-0 h-[3px] bg-[#00afb4] transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="relative text-white transition-all duration-300 hover:text-black group">
+                            About
+                            <span class="absolute left-1/2 bottom-0 w-0 h-[3px] bg-[#00afb4] transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="relative text-white transition-all duration-300 hover:text-black group">
+                            Contact
+                            <span class="absolute left-1/2 bottom-0 w-0 h-[3px] bg-[#00afb4] transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="relative text-white transition-all duration-300 hover:text-black group">
+                            Sitemap
+                            <span class="absolute left-1/2 bottom-0 w-0 h-[3px] bg-[#00afb4] transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+                    
+        
+            <!-- Sliding Dropdown Menu (Mobile) -->
+            <nav class="md:hidden absolute top-16 rounded   left-4 w-48 bg-white shadow-lg p-4 hidden z-30 transition-transform transform -translate-y-full" id="dropdown-menu">
+                <ul class="space-y-4 text-gray-700">
+                    <li><a href="#" class="block hover:text-blue-500">Home</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">About</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Search Icon for Small Screens -->
+            <div class="md:hidden flex items-center pr-3 z-20">
+                <svg width="32px" height="32px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.9536 14.9458L21 21M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            </div>
+            <div id="searchOverlay" class="fixed top-0 left-0 w-full h-screen bg-black/80 flex items-start justify-center z-50 hidden">
+
+                <div class="relative w-full max-w-xl px-4">
+                    <input type="text" id="mobilesearchInput" placeholder="Search..."
+                        class="w-full px-4 py-3 text-lg text-black bg-white border border-gray-300 rounded-full focus:ring focus:ring-blue-300">
+                    <button id="closeSearch" class="absolute top-1/2 right-5 transform -translate-y-1/2 text-gray-600 hover:text-gray-900">
+                        ✖
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+        
+     
+        
+        
+        <!-- Tailwind and JavaScript for the Menu Toggle -->
+       
+       
+    </header>
+	<div
+  class="w-full bg-black text-white text-sm h-6 flex items-center justify-center overflow-hidden"
+  data-type="holiday"
+>
+  <div class="relative w-full max-w-screen-sm flex items-center justify-center overflow-hidden">
+    <!-- Sliding track -->
+    <div class="flex animate-[slideText_8s_ease-in-out_infinite]">
+      <div class="flex-shrink-0 w-full text-center whitespace-nowrap">
+        🎁 Black Friday Deals — <span class="font-semibold text-yellow-400">Shop here</span>
+      </div>
+      <div class="flex-shrink-0 w-full text-center whitespace-nowrap">
+        ⚡ Cyber Monday Deals — <span class="font-semibold text-yellow-400">Save now</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes slideText {
+    0%, 40% {
+      transform: translateX(0%);
+    }
+    50%, 90% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+</style>
+    <div class="relative w-full overflow-hidden">
+        
+        <div class="relative w-full h-[400px] overflow-hidden">
+            <!-- Slides Container -->
+            <div id="slider" class="flex transition-transform duration-700 ease-in-out w-full h-full">
+                <!-- Slide 1 -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="https://www.codesinside.com/image/new_codesinside/micas.png" 
+                         class="w-full h-full object-cover" alt="Slide 1">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40">
+                        <div class="text-center text-white">
+                            <h2 class="text-3xl font-bold">🔥 Get 50% Off on Micas!</h2>
+                            <p class="mt-2 text-lg">Use Code: <span class="bg-white text-black px-3 py-1 rounded-md font-bold">SAVE50</span></p>
+                            <button class="mt-4 bg-[#00afb4] text-white px-5 py-2 rounded-md hover:bg-[#008b8b] transition">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Slide 2 -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="https://www.codesinside.com/image/new_codesinside/micas.png" 
+                         class="w-full h-full object-cover" alt="Slide 2">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40">
+                        <h2 class="text-3xl font-bold text-white">🎉 Limited Time Offer on Micas!</h2>
+                    </div>
+                </div>
+        
+                <!-- Slide 3 -->
+                <div class="w-full flex-shrink-0 relative h-full">
+                    <img src="https://www.codesinside.com/image/new_codesinside/micas.png" 
+                         class="w-full h-full object-cover" alt="Slide 3">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40">
+                        <h2 class="text-3xl font-bold text-white">🚀 Shop the Latest Micas Styles!</h2>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Slider Controls -->
+            <button id="prev" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full">
+                &#10094;
+            </button>
+            <button id="next" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full">
+                &#10095;
+            </button>
+        </div>
+        
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let index = 0;
+                const slider = document.getElementById("slider");
+                const totalSlides = slider.children.length;
+        
+                function showSlide(i) {
+                    if (i >= totalSlides) index = 0;
+                    else if (i < 0) index = totalSlides - 1;
+                    else index = i;
+        
+                    slider.style.transform = `translateX(-${index * 100}%)`;
+                }
+        
+                function nextSlide() {
+                    showSlide(index + 1);
+                }
+        
+                function prevSlide() {
+                    showSlide(index - 1);
+                }
+        
+                document.getElementById("next").addEventListener("click", nextSlide);
+                document.getElementById("prev").addEventListener("click", prevSlide);
+        
+                setInterval(nextSlide, 5000); // Auto-slide every 5 seconds
+            });
+        </script>
+        
+        </div>
+    
+
+
+    
+    
+        
+      
+
+        
+        
+
+
+
+        
+    <section class="container mx-auto py-10  max-w-6xl px-4 sm:px-6 md:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Coupon Card -->
+            <div class="relative w-full max-w-lg mx-auto overflow-hidden rounded-lg shadow-lg bg-gray-100">
+                <!-- Background Image -->
+                <div class="relative w-full h-48 bg-cover bg-center" 
+                    style="background-image: url('https://www.codesinside.com/storage/3328/67753089ece58_Untitled-design-%2817%29.png');">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    
+                    <!-- Floating Logo (No Background Box) -->
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full shadow-lg flex items-center justify-center">
+                        <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Store Logo" 
+                             class="w-20 h-20 object-cover rounded-full">
+                    </div>
+                </div>
+            
+                <!-- Coupon Details -->
+                <div class="p-6 text-center">
+                    <h2 class="text-sm font-semibold text-gray-800 mb-4">
+                        Buy Two Pairs (or more) of Prescription Glasses or Sunglasses and Get 15% Off
+                    </h2>
+            
+                    <!-- Code Button with Shine Effect -->
+                    <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                </div>
+            </div>
+            
+            <div class="relative w-full max-w-lg mx-auto overflow-hidden rounded-lg shadow-lg bg-gray-100">
+                <!-- Background Image -->
+                <div class="relative w-full h-48 bg-cover bg-center" 
+                    style="background-image: url('https://www.codesinside.com/storage/3328/67753089ece58_Untitled-design-%2817%29.png');">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    
+                    <!-- Floating Logo (No Background Box) -->
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full shadow-lg flex items-center justify-center">
+                        <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Store Logo" 
+                             class="w-20 h-20 object-cover rounded-full">
+                    </div>
+                </div>
+            
+                <!-- Coupon Details -->
+                <div class="p-6 text-center">
+                    <h2 class="text-sm font-semibold text-gray-800 mb-4">
+                        Buy Two Pairs (or more) of Prescription Glasses or Sunglasses and Get 15% Off
+                    </h2>
+            
+                    <!-- Code Button with Shine Effect -->
+                    <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                </div>
+            </div>
+            <div class="relative w-full max-w-lg mx-auto overflow-hidden rounded-lg shadow-lg bg-gray-100">
+                <!-- Background Image -->
+                <div class="relative w-full h-48 bg-cover bg-center" 
+                    style="background-image: url('https://www.codesinside.com/storage/3328/67753089ece58_Untitled-design-%2817%29.png');">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    
+                    <!-- Floating Logo (No Background Box) -->
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full shadow-lg flex items-center justify-center">
+                        <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Store Logo" 
+                             class="w-20 h-20 object-cover rounded-full">
+                    </div>
+                </div>
+            
+                <!-- Coupon Details -->
+                <div class="p-6 text-center">
+                    <h2 class="text-sm font-semibold text-gray-800 mb-4">
+                        Buy Two Pairs (or more) of Prescription Glasses or Sunglasses and Get 15% Off
+                    </h2>
+            
+                    <!-- Code Button with Shine Effect -->
+                    <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+                    hover:bg-[#008f90] transition duration-300">
+                Obtenir le code
+            </button>
+                </div>
+            </div>
+            <div class="relative w-full max-w-lg mx-auto overflow-hidden rounded-lg shadow-lg bg-gray-100">
+                <!-- Background Image -->
+                <div class="relative w-full h-48 bg-cover bg-center" 
+                    style="background-image: url('https://www.codesinside.com/storage/3328/67753089ece58_Untitled-design-%2817%29.png');">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    
+                    <!-- Floating Logo (No Background Box) -->
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-20 h-20 rounded-full shadow-lg flex items-center justify-center">
+                        <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Store Logo" 
+                             class="w-20 h-20 object-cover rounded-full">
+                    </div>
+                </div>
+            
+                <!-- Coupon Details -->
+                <div class="p-6 text-center">
+                    <h2 class="text-sm font-semibold text-gray-800 mb-4">
+                        Buy Two Pairs (or more) of Prescription Glasses or Sunglasses and Get 15% Off
+                    </h2>
+            
+                    <!-- Code Button with Shine Effect -->
+                    <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    
+
+    <div class="relative w-full overflow-hidden">
+        <!-- Slider Wrapper -->
+        <div class="flex space-x-6 animate-scroll">
+            <div class="min-w-[300px] md:min-w-[400px] max-w-[400px] bg-yellow-500 text-black p-6 rounded-lg shadow-lg flex flex-col items-center">
+                <h3 class="text-sm sm:text-base md:text-lg font-bold max-w-sm truncate  overflow-hidden break-words whitespace-normal  sm:text-ellipsis sm:whitespace-nowrap ">🚀 🚀 15% de réduction sur les nouveaux vêtements et chaussures via ce code promo i-Run
+
+                </h3>
+                <p class="mt-2 text-lg">No Code Required!</p>
+                <button class="mt-4 bg-black text-white px-5 py-2 rounded-md">Shop Now</button>
+            </div>
+
+            <div class="min-w-[300px] md:min-w-[400px] bg-[#ff5722] text-white p-6 rounded-lg shadow-lg flex flex-col items-center">
+                <h3 class="text-sm sm:text-base md:text-lg font-bold max-w-sm truncate  overflow-hidden text-ellipsis whitespace-nowrap">🛒 20% Off on Groceries</h3>
+                <p class="mt-2 text-lg">Use Code: <span class="bg-white text-black px-3 py-1 rounded-md font-bold">GROC***</span></p>
+                <button class="mt-4 bg-black text-white px-5 py-2 rounded-md">Grab Deal</button>
+            </div>
+
+            <!-- Coupon 1 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-[#00afb4] text-white p-6 rounded-lg shadow-lg flex flex-col items-center">
+                <h3 class="text-sm sm:text-base md:text-lg font-bold max-w-sm truncate  overflow-hidden text-ellipsis whitespace-nowrap">🔥 50% Off on Electronics</h3>
+                <p class="mt-2 text-lg">Use Code: <span class="bg-white text-black px-3 py-1 rounded-md font-bold">SAV***</span></p>
+                <button class="mt-4 bg-black text-white px-5 py-2 rounded-md">Claim Deal</button>
+            </div>
+    
+            <!-- Coupon 2 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-yellow-500 text-black p-6 rounded-lg shadow-lg flex flex-col items-center">
+                <h3 class="text-sm sm:text-base md:text-lg font-bold max-w-sm truncate  overflow-hidden text-ellipsis whitespace-nowrap">🚀 🚀 15% de réduction sur les nouveaux vêtements et chaussures via ce code promo i-Run</h3>
+                <p class="mt-2 text-lg">No Code Required!</p>
+                <button class="mt-4 bg-black text-white px-5 py-2 rounded-md">Shop Now</button>
+            </div>
+    
+            <!-- Coupon 3 -->
+            <div class="min-w-[300px] md:min-w-[400px] bg-[#ff5722] text-white p-6 rounded-lg shadow-lg flex flex-col items-center">
+                <h3 class="text-sm sm:text-base md:text-lg font-bold max-w-sm truncate  overflow-hidden text-ellipsis whitespace-nowrap">🛒 20% Off on Groceries</h3>
+                <p class="mt-2 text-lg">Use Code: <span class="bg-white text-black px-3 py-1 rounded-md font-bold">GROC***</span></p>
+                <button class="mt-4 bg-black text-white px-5 py-2 rounded-md">Grab Deal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tailwind Animation -->
+    <style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-scroll {
+            display: flex;
+            white-space: nowrap;
+            animation: scroll 10s linear infinite alternate;
+        }
+    </style>
+
+    
+<section class="container mx-auto py-10  p-4">
+    <!-- Popular Brands Section Heading -->
+    <div class="text-center mb-8">
+        <h1 class="text-xl font-semibold text-gray-800">Popular Brands</h1>
+       
+    </div>
+
+    <!-- Grid for Brand Logos -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-8 place-items-center">
+        <!-- Brand Logos -->
+        <a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+                         hover:scale-110 hover:shadow-xl transition-all duration-300">
+            <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Nike" class="max-w-[80%] h-auto">
+        </a>
+    
+        <a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+                         hover:scale-110 hover:shadow-xl transition-all duration-300">
+            <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Adidas" class="max-w-[80%] h-auto">
+        </a>
+    
+        <a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+                         hover:scale-110 hover:shadow-xl transition-all duration-300">
+            <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Puma" class="max-w-[80%] h-auto">
+        </a>
+    
+        <a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+                         hover:scale-110 hover:shadow-xl transition-all duration-300">
+            <img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Reebok" class="max-w-[80%] h-auto">
+        </a>
+        <a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+        hover:scale-110 hover:shadow-xl transition-all duration-300">
+<img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Reebok" class="max-w-[80%] h-auto">
+</a>
+<a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+hover:scale-110 hover:shadow-xl transition-all duration-300">
+<img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Reebok" class="max-w-[80%] h-auto">
+</a>
+<a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+hover:scale-110 hover:shadow-xl transition-all duration-300">
+<img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Reebok" class="max-w-[80%] h-auto">
+</a>
+<a href="#" class="w-28 h-28 flex items-center justify-center bg-white/80 backdrop-blur-lg p-3 rounded-xl shadow-lg 
+hover:scale-110 hover:shadow-xl transition-all duration-300">
+<img src="https://www.codesinside.com/storage/876/605d8ced51c6d_Reebok-Coupons.jpg" alt="Reebok" class="max-w-[80%] h-auto">
+</a>
+
+    </div>
+    
+</section>
+    <section class="container mx-auto py-10  max-w-6xl  px-4 sm:px-6 md:px-8">
+        <div class="text-center mb-8">
+            <h1 class="text-xl font-semibold text-gray-800">Exclusive Coupons & Deals</h1>
+           
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Coupon Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[310px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-14 flex items-center justify-center mb-4">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                 <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                
+            </div>
+    
+            <!-- Repeat Coupon Cards -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[310px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-14 flex items-center justify-center mb-4">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                 <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                
+            </div>
+
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[310px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-14 flex items-center justify-center mb-4">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                 <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                
+            </div>
+
+
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[310px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-14 flex items-center justify-center mb-4">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                 <button class="bg-[#00afb4] text-black px-6 py-2 text-sm font-bold rounded-[10px] border-4 border-dashed border-black 
+        hover:bg-[#008f90] transition duration-300">
+    Obtenir le code
+</button>
+
+                
+            </div>
+
+        </div>
+    </section>
+
+
+
+    
+<section class="bg-[#383838] text-white py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-10 gap-12 items-center">
+    
+    <!-- Left Column (30%) -->
+    <div class="lg:col-span-3 flex justify-center">
+      <img src="../extension_banners.png" 
+           alt="Extension preview"
+            class="w-full max-w-md lg:max-w-lg h-auto rounded-2xl shadow-2xl object-contain">
+    </div>
+
+    <!-- Right Column (70%) -->
+    <div class="lg:col-span-7 flex flex-col justify-center">
+      <h2 class="text-4xl font-bold text-white mb-6 leading-snug">
+        Shop Smarter with Our <span class="text-red-500"> Chrome Extension</span>
+      </h2>
+      <p class="text-lg text-white/90 mb-6 max-w-2xl">
+       InsideSaver By CodesInside.com ,  Install our free extension and let it automatically find the best
+        coupon codes while you shop online. Never miss a saving opportunity again.
+      </p>
+      <ul class="space-y-3 mb-8 text-white">
+        <li class="flex items-center">
+          <svg class="w-5 h-5 text-white mr-3" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414L8.414 15l-4.121-4.121a1 1 0 111.414-1.414L8.414 12.172l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Works on 10,000+ stores
+        </li>
+        <li class="flex items-center">
+          <svg class="w-5 h-5 text-white mr-3" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414L8.414 15l-4.121-4.121a1 1 0 111.414-1.414L8.414 12.172l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Auto Finds Best Brand Offers 
+        </li>
+        <li class="flex items-center">
+          <svg class="w-5 h-5 text-white mr-3" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414L8.414 15l-4.121-4.121a1 1 0 111.414-1.414L8.414 12.172l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Free & easy to use
+        </li>
+      </ul>
+        <a href="https://chrome.google.com/webstore/detail/your-extension-id"
+                    target="_blank"
+                    class="inline-flex items-center gap-3 bg-white text-black font-semibold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-900 transition w-60">
+                    <img src="../google_chrome_icon.png" alt="Chrome logo" class="w-6 h-6">
+                    <span>Add to Chrome</span>
+                    </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+    
+
+
+
+
+    <section class="container mx-auto py-10">
+        <!-- Savings Tips Blog Posts Section Heading -->
+        <div class="relative w-full py-12 bg-gradient-to-b from-[#121212] to-[#1e1e1e] text-white rounded-2xl shadow-2xl">
+            <div class="max-w-5xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold">
+                    Latest Blog Posts 📰
+                </h1>
+                <p class="mt-3 text-lg opacity-80">Discover the best deals & shopping tips now!</p>
+            </div>
+        
+            <!-- Blog Cards Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8 px-6 md:px-12">
+                <!-- Blog Post 1 -->
+                <a href="/blog" class="group block bg-[#222] rounded-xl overflow-hidden shadow-lg transform transition hover:-translate-y-2 hover:shadow-2xl">
+                    <img src="https://www.codesinside.com/storage/3327/677530306bf60_Untitled-design-%2816%29.png" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h2 class="text-xl font-bold group-hover:text-[#00afb4] transition">Top Shopping Deals This Week</h2>
+                        <p class="mt-2 text-sm text-gray-400">Find the best offers and save big on your favorite brands.</p>
+                    </div>
+                </a>
+        
+                <!-- Blog Post 2 -->
+                <a href="/blog" class="group block bg-[#222] rounded-xl overflow-hidden shadow-lg transform transition hover:-translate-y-2 hover:shadow-2xl">
+                    <img src="https://www.codesinside.com/storage/3327/677530306bf60_Untitled-design-%2816%29.png" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h2 class="text-xl font-bold group-hover:text-[#00afb4] transition">How to Save More with Coupons</h2>
+                        <p class="mt-2 text-sm text-gray-400">Learn expert tips on maximizing your discounts.</p>
+                    </div>
+                </a>
+        
+                <!-- Blog Post 3 -->
+                <a href="/blog" class="group block bg-[#222] rounded-xl overflow-hidden shadow-lg transform transition hover:-translate-y-2 hover:shadow-2xl">
+                    <img src="https://www.codesinside.com/storage/3327/677530306bf60_Untitled-design-%2816%29.png" alt="Blog Post" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h2 class="text-xl font-bold group-hover:text-[#00afb4] transition">Upcoming Holiday Sales You Can't Miss</h2>
+                        <p class="mt-2 text-sm text-gray-400">Get ready for the biggest discounts of the season.</p>
+                    </div>
+                </a>
+            </div>
+        
+            <!-- View More Button -->
+            <div class="text-center mt-8">
+                <a href="/blog" class="px-6 py-3 bg-[#00afb4] text-white font-semibold rounded-full shadow-md hover:bg-[#008f90] transition">View All Blogs</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="container mx-auto py-10">
+        <!-- Popular Categories Section Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-xl font-semibold text-gray-800">Popular Categories</h1>
+           
+        </div>
+    
+        <!-- Categories Grid -->
+   
+
+    
+        <div class="grid gap-3 sm:grid-cols-3 md:grid-cols-6">
+            <!-- Category Item -->
+            <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+
+              <!-- Category Item -->
+              <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+
+              <!-- Category Item -->
+              <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+              <!-- Category Item -->
+              <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+              <!-- Category Item -->
+              <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+              <!-- Category Item -->
+              <div class="bg-white p-3 rounded-lg shadow-sm text-center group transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                <div class="w-14 h-14 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-2 transition-all group-hover:bg-[#00afb4]">
+                    <img src="https://www.codesinside.com/storage/273/603e4ae57fdc1_automotive-icon.png" alt="Category Icon" 
+                         class="w-8 h-8 object-contain transition-all group-hover:invert">
+                </div>
+                <h3 class="text-sm font-medium text-gray-700 group-hover:text-[#00afb4] transition">Category 1</h3>
+            </div>
+             
+
+        </div>
+        
+    </section>
+    
+
+
+
+    <footer class="bg-[#383838] text-white py-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- Top Section -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+                
+                <!-- Trending Stores -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg shadow-md border border-white/20">
+                    <h3 class="text-xl font-bold text-[#00afb4] mb-4 uppercase tracking-wider">Trending Stores</h3>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-[#00afb4] transition-all duration-300 block text-lg font-medium hover:scale-105">Store 1</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-[#00afb4] transition-all duration-300 block text-lg font-medium hover:scale-105">Store 2</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-[#00afb4] transition-all duration-300 block text-lg font-medium hover:scale-105">Store 3</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-[#00afb4] transition-all duration-300 block text-lg font-medium hover:scale-105">Store 4</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-300 hover:text-[#00afb4] transition-all duration-300 block text-lg font-medium hover:scale-105">Store 5</a>
+                        </li>
+                    </ul>
+                </div>
+                
+    
+                <!-- General Pages -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg shadow-md border border-white/20">
+                    <h3 class="text-xl font-bold text-[#00afb4] mb-4 uppercase tracking-wider">General Pages</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Contact</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Social Links -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg shadow-md border border-white/20">
+                    <h3 class="text-xl font-bold text-[#00afb4] mb-4 uppercase tracking-wider">Follow Us</h3>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-[#00afb4] transition text-xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-[#00afb4] transition text-xl">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-[#00afb4] transition text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-[#00afb4] transition text-xl">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-[#00afb4] transition text-xl">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+    
+                <!-- Newsletter Subscription -->
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-lg shadow-md border border-white/20">
+                    <h3 class="text-xl font-bold text-[#00afb4] mb-4 uppercase tracking-wider">Spcial Pages</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#00afb4] transition">Contact</a></li>
+                    </ul>
+                     <h3 class="text-xl font-bold text-cyan-500 mb-4 uppercase tracking-wide">
+                                        Get Our Extension
+                                        </h3>
+                                        <div class="flex justify-center md:justify-start">
+                                        <a href="https://chrome.google.com/webstore/detail/YOUR_EXTENSION_ID"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500 text-white font-medium hover:bg-cyan-600 transition-transform transform hover:scale-105 shadow-md">
+                                            <img src="../google_chrome_icon.png" alt="Chrome logo" class="w-5 h-5">
+                                            Add to Chrome
+                                        </a>
+                                        </div>
+                </div>
+    
+            </div>
+    
+            <!-- Bottom Section -->
+            <div class="mt-8 text-center border-t border-gray-600 pt-4 text-sm text-gray-400">
+                &copy; 2024 YourWebsite. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    
+    
+    
+      <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+      <script>
+        // Get the hamburger icon and the dropdown menu
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    
+    // Toggle the visibility of the dropdown menu on hamburger icon click
+    hamburgerIcon.addEventListener('click', (event) => {
+        event.stopPropagation(); // Prevent the click from propagating to the document
+        dropdownMenu.classList.toggle('hidden');
+        dropdownMenu.classList.toggle('-translate-y-full');  // Slide the menu down
+    });
+
+    // Close the menu when clicking outside of the dropdown or hamburger icon
+    document.addEventListener('click', (event) => {
+        if (!hamburgerIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+            dropdownMenu.classList.add('hidden');
+            dropdownMenu.classList.add('-translate-y-full');  // Slide the menu up when clicked outside
+        }
+    });
+    </script>
+    
+    
+    <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+ 
+</body>
+</html>
